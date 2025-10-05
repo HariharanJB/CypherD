@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CypherD Wallet</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #d59413;
+            --primary-dark: #e8e6e3;
+            --secondary-color: #f1f5f9;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #d59413 0%, #e8e6e3 100%);
+            color: var(--text-primary);
+        }
+
+        .navbar {
+            background: white;
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .balance-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .balance-title {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .balance-amount {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .balance-usd {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .action-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .action-title i {
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: var(--light-color);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            margin: 0.25rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        .address-selector {
+            background: var(--light-color);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .qr-code {
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            font-weight: 500;
+        }
+
+        .message.success {
+            background: #f0fdf4;
+            color: var(--success-color);
+            border: 1px solid #bbf7d0;
+        }
+
+        .message.error {
+            background: #fef2f2;
+            color: var(--danger-color);
+            border: 1px solid #fecaca;
+        }
+
+        .message.info {
+            background: #eff6ff;
+            color: #3b82f6;
+            border: 1px solid #bfdbfe;
+        }
+
+        .notification-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            max-width: 400px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .toast-content {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            border-left: 4px solid var(--success-color);
+        }
+
+        .toast-icon {
+            background: var(--success-color);
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 16px;
+        }
+
+        .toast-message {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .toast-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .toast-close:hover {
+            background: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .close-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .transaction-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .transaction-table th,
+        .transaction-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .transaction-table th {
+            background: var(--light-color);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .transaction-table td {
+            color: var(--text-secondary);
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-completed {
+            background: #f0fdf4;
+            color: var(--success-color);
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: var(--warning-color);
+        }
+
+        .type-badge {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .type-sent {
+            background: #fef2f2;
+            color: var(--danger-color);
+        }
+
+        .type-received {
+            background: #f0fdf4;
+            color: var(--success-color);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .balance-amount {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center w-100">
+                <a href="#" class="navbar-brand">
+                    <i class="fas fa-wallet"></i> CypherD Wallet
+                </a>
+                <div class="navbar-nav d-flex flex-row">
+                    <a href="/logout" class="nav-link">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Welcome to Your Wallet</h1>
+            <p>Manage your Mock ETH with confidence</p>
+        </div>
+
+        <div id="message" class="message" style="display: none;"></div>
+        
+        <!-- Notification Toast -->
+        <div id="notificationToast" class="notification-toast" style="display: none;">
+            <div class="toast-content">
+                <div class="toast-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="toast-message">
+                    <div class="toast-title">Transaction Notification</div>
+                    <div class="toast-text" id="toastText"></div>
+                </div>
+                <button class="toast-close" onclick="closeNotification()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="balance-card">
+                <div class="balance-title">Total Balance</div>
+                <div class="balance-amount" id="currentBalance">{{ data.balance }}</div>
+                <div class="balance-usd">$<span id="currentUSD">{{ data.usd }}</span> USD</div>
+            </div>
+
+            <div class="action-card">
+                <div class="action-title">
+                    <i class="fas fa-wallet"></i>
+                    Select Account
+                </div>
+                <select id="w_address" class="address-selector">
+                    {% for address in data.addresses %}
+                    <option value="{{ address }}">{{ address[:10] }}...{{ address[-8:] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="action-card">
+                <div class="action-title">
+                    <i class="fas fa-paper-plane"></i>
+                    Send Mock ETH
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Recipient Address</label>
+                    <input type="text" id="inputReceiverAddress" class="form-control" 
+                           placeholder="Enter recipient address">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Amount</label>
+                    <div class="d-flex">
+                        <input type="number" id="inputSendAmount" class="form-control" 
+                               placeholder="0.00" step="0.000001">
+                        <select id="amountType" class="form-control" style="width: 100px; margin-left: 0.5rem;">
+                            <option value="ETH">ETH</option>
+                            <option value="USD">USD</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="btnSendCrypto" class="btn btn-primary w-100">
+                    <i class="fas fa-paper-plane"></i> Send
+                </button>
+            </div>
+
+            <div class="action-card">
+                <div class="action-title">
+                    <i class="fas fa-qrcode"></i>
+                    Receive Mock ETH
+                </div>
+                <div class="text-center">
+                    <img id="qrCode" src="https://chart.googleapis.com/chart?cht=qr&chl={{ data.selected_address }}&chs=150x150&chld=L|0" 
+                         class="qr-code mb-3">
+                    <div class="form-control" style="font-size: 12px; word-break: break-all;">
+                        <span id="receiveAddress">{{ data.selected_address }}</span>
+                    </div>
+                </div>
+                <button id="btnSimulateReceive" class="btn btn-warning w-100 mt-3">
+                    <i class="fas fa-plus"></i> Simulate Receive 1 ETH
+                </button>
+            </div>
+        </div>
+
+        <div class="action-card">
+            <div class="action-title">
+                <i class="fas fa-cog"></i>
+                Wallet Management
+            </div>
+            <div class="d-flex flex-wrap">
+                <button id="btnAddAccount" class="btn btn-secondary">
+                    <i class="fas fa-plus"></i> Create New Account
+                </button>
+                <button id="btnTransactionHistory" class="btn btn-secondary">
+                    <i class="fas fa-history"></i> Transaction History
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction History Modal -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Transaction History</h3>
+                <button class="close-btn" onclick="closeTransactionModal()">&times;</button>
+            </div>
+            <div id="transactionList"></div>
+        </div>
+    </div>
+
+
+
+    <script>
+        // Address change handler
+        var addressSelect = document.getElementById("w_address");
+        addressSelect.addEventListener("change", function() {
+            let selectedAddress = this.value;
+            updateBalance(selectedAddress);
+            updateReceiveAddress(selectedAddress);
+        });
+
+        // Send crypto button
+        var btnSendCrypto = document.getElementById("btnSendCrypto");
+        btnSendCrypto.addEventListener("click", function() {
+            let senderAddress = document.getElementById("w_address").value;
+            let inputReceiverAddress = document.getElementById("inputReceiverAddress");
+            let inputSendAmount = document.getElementById("inputSendAmount");
+            let amountType = document.getElementById("amountType").value;
+            let sendToAddress = inputReceiverAddress.value;
+            let sendValue = inputSendAmount.value;
+
+            if (!sendToAddress || !sendValue) {
+                showMessage("Please fill in all fields", "error");
+                return;
+            }
+
+            // Disable button and show loading
+            btnSendCrypto.disabled = true;
+            btnSendCrypto.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            showMessage("Processing transaction...", "info");
+
+            // Execute transfer directly (concurrent processing)
+            executeTransferDirect(senderAddress, sendToAddress, sendValue, amountType);
+        });
+
+        function executeTransferDirect(senderAddress, recipientAddress, amount, amountType) {
+            // Simple signature (in real app, use proper cryptographic signing)
+            let signature = "signed_" + Date.now();
+            
+            $.ajax({
+                url: "/api/execute_transfer_direct",
+                type: "POST",
+                contentType: "application/json",
+                dataType: "json",
+                data: JSON.stringify({
+                    user_id: "{{data.user_id}}",
+                    sAddress: senderAddress,
+                    rAddress: recipientAddress,
+                    amount: amount,
+                    amount_type: amountType,
+                    signature: signature
+                }),
+                success: function(data) {
+                    btnSendCrypto.disabled = false;
+                    btnSendCrypto.innerHTML = '<i class="fas fa-paper-plane"></i> Send';
+                    
+                    if (data.status === "success") {
+                        showMessage(data.message, "success");
+                        showNotification(`Transaction completed! ${sendValue} ${amountType} sent to ${sendToAddress.substring(0, 10)}...`);
+                        // Clear form
+                        document.getElementById("inputReceiverAddress").value = "";
+                        document.getElementById("inputSendAmount").value = "";
+                        // Update balance
+                        updateBalance(senderAddress);
+                        setTimeout(() => location.reload(), 2000);
+                    } else {
+                        showMessage(data.message, "error");
+                    }
+                },
+                error: function() {
+                    btnSendCrypto.disabled = false;
+                    btnSendCrypto.innerHTML = '<i class="fas fa-paper-plane"></i> Send';
+                    showMessage("Error executing transfer", "error");
+                }
+            });
+        }
+
+
+        // Simulate receive button
+        var btnSimulateReceive = document.getElementById("btnSimulateReceive");
+        btnSimulateReceive.addEventListener("click", function() {
+            let selectedAddress = document.getElementById("w_address").value;
+            
+            $.ajax({
+                url: "/api/simulate_receive",
+                type: "POST",
+                contentType: "application/json",
+                dataType: "json",
+                data: JSON.stringify({
+                    address: selectedAddress,
+                    amount: 1.0
+                }),
+                success: function(data) {
+                    if (data.status === "success") {
+                        showMessage(data.message, "success");
+                        showNotification(`Received 1 ETH to ${selectedAddress.substring(0, 10)}...`);
+                        updateBalance(selectedAddress);
+                    } else {
+                        showMessage(data.message, "error");
+                    }
+                },
+                error: function() {
+                    showMessage("Error simulating receive", "error");
+                }
+            });
+        });
+
+        // Add account button
+        var btnAddAccount = document.getElementById("btnAddAccount");
+        btnAddAccount.addEventListener("click", function() {
+            document.getElementById("btnAddAccount").disabled = true;
+            showMessage("Creating new account...", "info");
+
+            $.ajax({
+                url: "/api/add_new_account",
+                type: "POST",
+                contentType: "application/json",
+                dataType: "json",
+                data: JSON.stringify({
+                    user_id: "{{data.user_id}}"
+                }),
+                success: function(data) {
+                    document.getElementById("btnAddAccount").disabled = false;
+                    showMessage(data.message, "success");
+                    setTimeout(() => location.reload(), 2000);
+                },
+                error: function() {
+                    document.getElementById("btnAddAccount").disabled = false;
+                    showMessage("Error creating account", "error");
+                }
+            });
+        });
+
+        // Transaction history button
+        var btnTransactionHistory = document.getElementById("btnTransactionHistory");
+        btnTransactionHistory.addEventListener("click", function() {
+            let selectedAddress = document.getElementById("w_address").value;
+            
+            $.ajax({
+                url: "/api/transaction_history",
+                type: "GET",
+                data: {
+                    user_id: "{{data.user_id}}",
+                    address: selectedAddress
+                },
+                success: function(data) {
+                    if (data.status === "success") {
+                        displayTransactionHistory(data.transactions);
+                        document.getElementById("transactionModal").style.display = "flex";
+                    }
+                }
+            });
+        });
+
+
+
+        function updateBalance(address) {
+            $.ajax({
+                url: "/api/get_balance",
+                type: "GET",
+                data: {
+                    user_id: "{{data.user_id}}",
+                    address: address
+                },
+                success: function(data) {
+                    if (data.status === "success") {
+                        document.getElementById("currentBalance").innerHTML = data.balance;
+                        document.getElementById("currentUSD").innerHTML = data.usd;
+                    }
+                }
+            });
+        }
+
+        function updateReceiveAddress(address) {
+            document.getElementById("receiveAddress").innerHTML = address;
+            document.getElementById("qrCode").src = 
+                "https://chart.googleapis.com/chart?cht=qr&chl=" + address + "&chs=150x150&chld=L|0";
+        }
+
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                showMessage('Address copied to clipboard!', "success");
+            }, function(err) {
+                console.error('Could not copy text: ', err);
+                showMessage('Failed to copy to clipboard', "error");
+            });
+        }
+
+
+        function closeTransactionModal() {
+            document.getElementById("transactionModal").style.display = "none";
+        }
+
+
+        function displayTransactionHistory(transactions) {
+            let html = "<table class='transaction-table'>";
+            html += "<thead><tr><th>Type</th><th>Amount</th><th>To/From</th><th>Time</th><th>Status</th></tr></thead><tbody>";
+            
+            transactions.forEach(function(tx) {
+                let date = new Date(tx.timestamp * 1000).toLocaleString();
+                let amount = tx.amount_type === "USD" ? 
+                    `$${tx.original_amount} (${tx.amount} ETH)` : 
+                    `${tx.amount} ETH`;
+                let address = tx.type === "sent" ? tx.to_address : tx.from_address;
+                
+                html += `<tr>
+                    <td><span class="type-badge type-${tx.type}">${tx.type}</span></td>
+                    <td>${amount}</td>
+                    <td style="font-size: 12px;">${address}</td>
+                    <td>${date}</td>
+                    <td><span class="status-badge status-${tx.status}">${tx.status}</span></td>
+                </tr>`;
+            });
+            
+            html += "</tbody></table>";
+            document.getElementById("transactionList").innerHTML = html;
+        }
+
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById("message");
+            messageDiv.innerHTML = message;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = "block";
+            
+            setTimeout(() => {
+                messageDiv.style.display = "none";
+            }, 5000);
+        }
+
+        function showNotification(message) {
+            const toast = document.getElementById("notificationToast");
+            const toastText = document.getElementById("toastText");
+            toastText.innerHTML = message;
+            toast.style.display = "block";
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                closeNotification();
+            }, 5000);
+        }
+
+        function closeNotification() {
+            const toast = document.getElementById("notificationToast");
+            toast.style.display = "none";
+        }
+    </script>
+</body>
+</html>
